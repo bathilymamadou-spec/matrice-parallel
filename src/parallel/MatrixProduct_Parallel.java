@@ -16,7 +16,7 @@ public class MatrixProduct_Parallel {
     private static final int N = 2048;
     private static final int P = 2048;
 
-
+    //Retourne la valeur de M, N et P
     public static int getM() { 
         return M; 
     }
@@ -53,7 +53,7 @@ public class MatrixProduct_Parallel {
                 this.C[i][j] = 0.0;
     }
 
-    // fonction de saisie
+    // fonction de saisie pour recuperer le nombre de threads à utiliser pour la multiplication de matrices
     public static int saisie(){
         Scanner sc = new Scanner(System.in);
         int nbrThreads = 0;
@@ -73,6 +73,7 @@ public class MatrixProduct_Parallel {
         return nbrThreads;
     }
 
+    //Classe interne pour effectuer la multiplication de matrices en parallèle
     private class Task implements Runnable {
         private final int debut;
         private final int fin;
@@ -82,6 +83,7 @@ public class MatrixProduct_Parallel {
             this.fin = fin;
         }
 
+        //Méthode run pour effectuer la multiplication de matrices pour une plage de lignes donnée
         @Override
         public void run() {
             for (int i = debut; i < fin; i++) {
@@ -93,6 +95,7 @@ public class MatrixProduct_Parallel {
             }
         }
     }
+
     //procedure pour multiplier les matrice A et B pour obtenir la matrice C
     public void multiplierMatrice(int nbrThreads) throws InterruptedException {
         if (nbrThreads > M) {
@@ -111,10 +114,6 @@ public class MatrixProduct_Parallel {
         for (int i = 0; i < nbrThreads; i++) {
             threads[i].join();
         }
-    }
-
-    public double[][] getC() {
-        return this.C;
     }
 
     //Procedure pour afficher le resultat du produit de matrice C=A*B

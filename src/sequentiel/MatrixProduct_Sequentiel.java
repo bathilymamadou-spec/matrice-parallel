@@ -20,6 +20,7 @@ public class MatrixProduct_Sequentiel {
     private static final int N=2048;
     private static final int P=2048;
 
+    //Retourne la valeur de M, N et P
     public static int getM() { 
         return M; 
     }
@@ -63,10 +64,6 @@ public class MatrixProduct_Sequentiel {
                 for(int k=0;k<N;k++)
                     C[i][j]+=A[i][k]*B[k][j];
     }
-
-    public double[][] getC() {
-        return this.C;
-    }
     
     //Procedure pour afficher le resultat du produit de matrice C=A*B
     public void print(){
@@ -89,7 +86,6 @@ public class MatrixProduct_Sequentiel {
         long fin = System.nanoTime();
         double time = (fin - debut) / 1_000_000_000.0;
         System.out.printf(java.util.Locale.US,"Temps sequentiel  : %.3fs", time);
-        ///matrixProduct.print();
-                
+        ///matrixProduct.print();               
     }    
 }
