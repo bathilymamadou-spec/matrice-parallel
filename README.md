@@ -17,7 +17,8 @@ matrice-parallel/
 │   ├── sequentiel/
 │   │   └── MatrixProduct_Sequentiel.java   # Programme séquentiel (dimensions M=4096, N=2048, P=2048)
 │   └── parallel/
-│       └── MatrixProduct_Parallel.java     # Programme parallèle et comparaison de cohérence 
+│       ├── MatrixProduct_Parallel.java     # Programme parallèle (argument "verifier" : comparaison de cohérence, hors timer)
+│       └── VerificationResultats.java      # Vérification de la cohérence séquentielle (question d)
 ├── build.xml / manifest.mf / nbproject/    # Configuration du projet NetBeans
 ├── rapport/
 │   └── Rapport_Parallelisme_Produit_Matriciel.docx
