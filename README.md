@@ -17,11 +17,11 @@ matrice-parallel/
 │   ├── sequentiel/
 │   │   └── MatrixProduct_Sequentiel.java   # Programme séquentiel (dimensions M=4096, N=2048, P=2048)
 │   └── parallel/
-│       └── MatrixProduct_Parallel.java     # Programme parallèle et comparaison de cohérence (à compléter)
+│       └── MatrixProduct_Parallel.java     # Programme parallèle et comparaison de cohérence 
 ├── build.xml / manifest.mf / nbproject/    # Configuration du projet NetBeans
 ├── rapport/
 │   └── Rapport_Parallelisme_Produit_Matriciel.docx
 └── scripts/
-    ├── mesures.json                        # Relevés matériels et temps mesurés (à remplir)
+    ├── mesures.json                        # Relevés matériels et temps mesurés
     └── generer_courbe.py                   # Vérification des accélérations, loi d'Amdahl et courbe 300 DPI
 ```
