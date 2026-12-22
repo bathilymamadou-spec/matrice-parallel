@@ -17,9 +17,15 @@ public class MatrixProduct_Parallel {
     private static final int P = 16;
 
 
-    public static int getM() { return M; }
-    public static int getN() { return N; }
-    public static int getP() { return P; }
+    public static int getM() { 
+        return M; 
+    }
+    public static int getN() { 
+        return N; 
+    }
+    public static int getP() { 
+        return P; 
+    }
 
     private double[][] A, B, C;
 
@@ -29,20 +35,25 @@ public class MatrixProduct_Parallel {
         this.C = C;
     }
 
+    //Initialisation des matrices A, B, et C
     public void initialize() {
+        //initialisation de la matrice A
         for (int i = 0; i < M; i++)
             for (int j = 0; j < N; j++)
                 this.A[i][j] = 1.0;
 
+        //initialisation de la matrice B
         for (int i = 0; i < N; i++)
             for (int j = 0; j < P; j++)
                 this.B[i][j] = 1.0;
-
+            
+        //initialisation de la matrice C
         for (int i = 0; i < M; i++)
             for (int j = 0; j < P; j++)
                 this.C[i][j] = 0.0;
     }
 
+    // fonction de saisie
     public static int saisie(){
         Scanner sc = new Scanner(System.in);
         int nbrThreads = 0;
@@ -82,7 +93,7 @@ public class MatrixProduct_Parallel {
             }
         }
     }
-
+    //procedure pour multiplier les matrice A et B pour obtenir la matrice C
     public void multiplierMatrice(int nbrThreads) throws InterruptedException {
         if (nbrThreads > M) {
             nbrThreads = M;

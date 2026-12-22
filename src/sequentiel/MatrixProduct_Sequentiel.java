@@ -20,9 +20,15 @@ public class MatrixProduct_Sequentiel {
     private static final int N=32;
     private static final int P=16;
 
-    public static int getM() { return M; }
-    public static int getN() { return N; }
-    public static int getP() { return P; }
+    public static int getM() { 
+        return M; 
+    }
+    public static int getN() { 
+        return N; 
+    }
+    public static int getP() { 
+        return P; 
+    }
     
     private double[][] A, B, C;
     
@@ -56,6 +62,10 @@ public class MatrixProduct_Sequentiel {
             for(int j=0;j<P;j++)
                 for(int k=0;k<N;k++)
                     C[i][j]+=A[i][k]*B[k][j];
+    }
+
+    public double[][] getC() {
+        return this.C;
     }
     
     //Procedure pour afficher le resultat du produit de matrice C=A*B
