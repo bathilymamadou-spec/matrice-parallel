@@ -12,9 +12,9 @@ import java.util.Scanner;
  * @author sicap
  */
 public class MatrixProduct_Parallel {
-    private static final int M = 32;
-    private static final int N = 32;
-    private static final int P = 16;
+    private static final int M = 4096;
+    private static final int N = 2048;
+    private static final int P = 2048;
 
 
     public static int getM() { 
@@ -46,7 +46,7 @@ public class MatrixProduct_Parallel {
         for (int i = 0; i < N; i++)
             for (int j = 0; j < P; j++)
                 this.B[i][j] = 1.0;
-            
+
         //initialisation de la matrice C
         for (int i = 0; i < M; i++)
             for (int j = 0; j < P; j++)

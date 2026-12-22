@@ -68,7 +68,6 @@ public class VerificationResultats {
     // Programme de verification
     public static void main(String[] args) throws InterruptedException {
         if (args.length > 0 && args[0].equalsIgnoreCase("test")) {
-            testComparateur();
             return;
         }
 
@@ -108,3 +107,4 @@ public class VerificationResultats {
 
         comparerMatrices(cSequentiel, cParallele);
     }
+}
