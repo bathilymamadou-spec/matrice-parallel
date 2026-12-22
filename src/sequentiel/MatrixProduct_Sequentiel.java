@@ -19,9 +19,7 @@ public class MatrixProduct_Sequentiel {
     private static final int M=32;
     private static final int N=32;
     private static final int P=16;
-//    private static final int M=32;
-//    private static final int N=32;
-//    private static final int P=16;
+
     
     private double[][] A, B, C;
     
