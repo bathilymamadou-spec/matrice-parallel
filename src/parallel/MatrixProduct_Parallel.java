@@ -12,9 +12,14 @@ import java.util.Scanner;
  * @author sicap
  */
 public class MatrixProduct_Parallel {
-    public static final int M = 32;
-    public static final int N = 32;
-    public static final int P = 16;
+    private static final int M = 32;
+    private static final int N = 32;
+    private static final int P = 16;
+
+
+    public static int getM() { return M; }
+    public static int getN() { return N; }
+    public static int getP() { return P; }
 
     private double[][] A, B, C;
 

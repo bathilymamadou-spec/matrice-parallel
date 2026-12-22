@@ -113,16 +113,16 @@ public class VerificationResultats {
         }
 
         // Les dimensions doivent etre identiques dans les deux programmes.
-        if (MatrixProduct_Parallel.M != MatrixProduct_Sequentiel.M
-                || MatrixProduct_Parallel.N != MatrixProduct_Sequentiel.N
-                || MatrixProduct_Parallel.P != MatrixProduct_Sequentiel.P) {
+        if (MatrixProduct_Parallel.getM() != MatrixProduct_Sequentiel.getM()
+                || MatrixProduct_Parallel.getN() != MatrixProduct_Sequentiel.getN()
+                || MatrixProduct_Parallel.getP() != MatrixProduct_Sequentiel.getP()) {
             System.out.println("ERREUR : dimensions differentes entre les programmes "
                     + "sequentiel et parallele, verification impossible.");
             return;
         }
-        int m = MatrixProduct_Parallel.M;
-        int n = MatrixProduct_Parallel.N;
-        int p = MatrixProduct_Parallel.P;
+        int m = MatrixProduct_Parallel.getM();
+        int n = MatrixProduct_Parallel.getN();
+        int p = MatrixProduct_Parallel.getP();
 
         double[][] a = new double[m][n];
         double[][] b = new double[n][p];
