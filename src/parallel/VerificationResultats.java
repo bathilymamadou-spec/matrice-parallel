@@ -64,25 +64,34 @@ public class VerificationResultats {
             final int ligneDebut = debut;
             final int ligneFin = fin;
             threads[t] = new Thread(() -> {
+                // Variables locales : le thread n'ecrit dans les tableaux
+                // partages qu'une seule fois, a la fin (pas de false sharing)
                 long differences = 0;
                 double ecartMax = 0.0;
+                int premLigne = -1;
+                int premCol = -1;
                 for (int i = ligneDebut; i < ligneFin; i++) {
                     for (int j = 0; j < cSequentiel[i].length; j++) {
                         double ecart = Math.abs(cSequentiel[i][j] - cParallele[i][j]);
-                        if (ecart > ecartMax) {
+                        // Un ecart NaN (valeur NaN dans une des matrices)
+                        // doit etre signale : toutes les comparaisons avec
+                        // NaN sont fausses, d'ou le test explicite
+                        if (Double.isNaN(ecart) || ecart > ecartMax) {
                             ecartMax = ecart;
                         }
-                        if (ecart > EPSILON) {
+                        if (Double.isNaN(ecart) || ecart > EPSILON) {
                             differences++;
-                            if (premiereLigneParThread[thread] == -1) {
-                                premiereLigneParThread[thread] = i;
-                                premiereColonneParThread[thread] = j;
+                            if (premLigne == -1) {
+                                premLigne = i;
+                                premCol = j;
                             }
                         }
                     }
                 }
                 differencesParThread[thread] = differences;
                 ecartMaxParThread[thread] = ecartMax;
+                premiereLigneParThread[thread] = premLigne;
+                premiereColonneParThread[thread] = premCol;
             });
             debut = fin;
         }
@@ -106,14 +115,13 @@ public class VerificationResultats {
         int premiereColonne = -1;
         for (int t = 0; t < nbThreads; t++) {
             nbDifferences += differencesParThread[t];
-            if (ecartMaxParThread[t] > ecartMax) {
+            if (Double.isNaN(ecartMaxParThread[t]) || ecartMaxParThread[t] > ecartMax) {
                 ecartMax = ecartMaxParThread[t];
             }
-            if (premiereLigneParThread[t] != -1
-                    && (premiereLigne == -1
-                        || premiereLigneParThread[t] < premiereLigne
-                        || (premiereLigneParThread[t] == premiereLigne
-                            && premiereColonneParThread[t] < premiereColonne))) {
+            // Les blocs de lignes sont attribues dans l'ordre croissant :
+            // le premier thread qui a trouve une difference detient la
+            // premiere difference de la matrice
+            if (premiereLigne == -1 && premiereLigneParThread[t] != -1) {
                 premiereLigne = premiereLigneParThread[t];
                 premiereColonne = premiereColonneParThread[t];
             }
@@ -141,10 +149,6 @@ public class VerificationResultats {
 
     // Programme de verification
     public static void main(String[] args) throws InterruptedException {
-        if (args.length > 0 && args[0].equalsIgnoreCase("test")) {
-            return;
-        }
-
         int nbrThreads;
         if (args.length > 0) {
             nbrThreads = Integer.parseInt(args[0]);
@@ -153,6 +157,10 @@ public class VerificationResultats {
             System.out.print("Entrez le nombre de threads : ");
             nbrThreads = sc.nextInt();
             sc.close();
+        }
+        if (nbrThreads < 1) {
+            System.out.println("ERREUR : le nombre de threads doit etre au moins 1.");
+            return;
         }
 
         if (MatrixProduct_Parallel.getM() != MatrixProduct_Sequentiel.getM()
@@ -173,10 +181,12 @@ public class VerificationResultats {
 
         MatrixProduct_Parallel parallele = new MatrixProduct_Parallel(a, b, cParallele);
         parallele.initialize();
+        System.out.println("Multiplication parallele avec " + nbrThreads + " threads...");
         parallele.multiplierMatrice(nbrThreads);
 
         // A et B sont deja initialisees, cSequentiel est initialisee a 0 par Java.
         MatrixProduct_Sequentiel sequentiel = new MatrixProduct_Sequentiel(a, b, cSequentiel);
+        System.out.println("Multiplication sequentielle...");
         sequentiel.multiplierMatrice();
 
         comparerMatrices(cSequentiel, cParallele, nbrThreads);
