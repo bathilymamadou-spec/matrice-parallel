@@ -21,7 +21,7 @@ matrice-parallel/
 ├── build.xml / manifest.mf / nbproject/    # Configuration du projet NetBeans
 ├── rapport/
 │   └── Rapport_Parallelisme_Produit_Matriciel.docx
-└── scripts/
+└── courbe/
     ├── mesures.json                        # Relevés matériels et temps mesurés
     └── generer_courbe.py                   # Vérification des accélérations, loi d'Amdahl et courbe 300 DPI
 ```
