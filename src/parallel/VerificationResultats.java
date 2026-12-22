@@ -8,17 +8,11 @@ public class VerificationResultats {
     // Tolerance acceptee pour l'ecart entre deux elements correspondants
     private static final double EPSILON = 1e-9;
 
-    /**
-     * Compare deux matrices element par element.
-     *
-     * @param cSequentiel matrice C du programme sequentiel
-     * @param cParallele  matrice C du programme parallele
-     * @return true si les deux matrices sont identiques (a EPSILON pres),
-     *         false sinon
-     */
+    
+    // Compare deux matrices element par element.
     public static boolean comparerMatrices(double[][] cSequentiel, double[][] cParallele) {
 
-        // 1. Verification des dimensions
+        // Verification des dimensions
         if (cSequentiel.length != cParallele.length) {
             System.out.println("ERREUR : nombre de lignes different ("
                     + cSequentiel.length + " contre " + cParallele.length + ")");
@@ -30,7 +24,7 @@ public class VerificationResultats {
         int premiereLigne = -1;
         int premiereColonne = -1;
 
-        // 2. Comparaison element par element
+        // Comparaison element par element
         for (int i = 0; i < cSequentiel.length; i++) {
             if (cSequentiel[i].length != cParallele[i].length) {
                 System.out.println("ERREUR : nombre de colonnes different a la ligne " + i
@@ -52,7 +46,7 @@ public class VerificationResultats {
             }
         }
 
-        // 3. Verdict
+        // Verdict
         if (nbDifferences == 0) {
             System.out.println("Verification OK : les deux matrices C sont identiques ("
                     + cSequentiel.length + " x " + cSequentiel[0].length
@@ -71,12 +65,7 @@ public class VerificationResultats {
         }
     }
 
-    /**
-     * Programme de verification, separe des programmes de mesure :
-     * lance la multiplication parallele puis la multiplication
-     * sequentielle sur les memes matrices A et B, et compare les
-     * deux matrices C.
-     */
+    // Programme de verification
     public static void main(String[] args) throws InterruptedException {
         if (args.length > 0 && args[0].equalsIgnoreCase("test")) {
             testComparateur();
@@ -93,7 +82,6 @@ public class VerificationResultats {
             sc.close();
         }
 
-        // Les dimensions doivent etre identiques dans les deux programmes.
         if (MatrixProduct_Parallel.getM() != MatrixProduct_Sequentiel.getM()
                 || MatrixProduct_Parallel.getN() != MatrixProduct_Sequentiel.getN()
                 || MatrixProduct_Parallel.getP() != MatrixProduct_Sequentiel.getP()) {
