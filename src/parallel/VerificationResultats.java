@@ -3,25 +3,6 @@ package parallel;
 import java.util.Scanner;
 import sequentiel.MatrixProduct_Sequentiel;
 
-/**
- * Verification de la coherence sequentielle (question d du projet).
- *
- * Compare la matrice C obtenue par le programme sequentiel a celle
- * obtenue par le programme parallele, element par element.
- *
- * Programme separe des programmes sequentiel et parallele : il lance
- * les deux multiplications sur les memes matrices A et B, puis compare
- * les deux matrices C obtenues. Lancement :
- *   java parallel.VerificationResultats [nombre de threads]
- * Sans argument, le nombre de threads est demande au clavier.
- * Avec l'argument "test", seul le comparateur est teste sur de
- * petites matrices.
- *
- * Les deux matrices doivent avoir exactement les memes dimensions.
- * La comparaison se fait avec une tolerance EPSILON : les calculs en
- * double peuvent produire de minuscules ecarts d'arrondi selon l'ordre
- * des additions, un ecart inferieur a EPSILON n'est donc pas une erreur.
- */
 public class VerificationResultats {
 
     // Tolerance acceptee pour l'ecart entre deux elements correspondants
@@ -131,40 +112,11 @@ public class VerificationResultats {
 
         MatrixProduct_Parallel parallele = new MatrixProduct_Parallel(a, b, cParallele);
         parallele.initialize();
-        System.out.println("Multiplication parallele avec " + nbrThreads + " threads...");
         parallele.multiplierMatrice(nbrThreads);
 
         // A et B sont deja initialisees, cSequentiel est initialisee a 0 par Java.
         MatrixProduct_Sequentiel sequentiel = new MatrixProduct_Sequentiel(a, b, cSequentiel);
-        System.out.println("Multiplication sequentielle...");
         sequentiel.multiplierMatrice();
 
         comparerMatrices(cSequentiel, cParallele);
     }
-
-    /**
-     * Petit test autonome avec de petites matrices, pour valider le
-     * comparateur avant de l'utiliser sur les grandes tailles.
-     */
-    private static void testComparateur() {
-        double[][] cSeq = {
-            {3.0, 3.0, 3.0},
-            {3.0, 3.0, 3.0}
-        };
-        double[][] cPar = {
-            {3.0, 3.0, 3.0},
-            {3.0, 3.0, 3.0}
-        };
-        double[][] cFaux = {
-            {3.0, 3.0, 3.0},
-            {3.0, 2.0, 3.0}
-        };
-
-        System.out.println("Test 1 - matrices identiques :");
-        comparerMatrices(cSeq, cPar);
-
-        System.out.println();
-        System.out.println("Test 2 - une valeur fausse (C[1][1] = 2 au lieu de 3) :");
-        comparerMatrices(cSeq, cFaux);
-    }
-}
