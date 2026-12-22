@@ -16,9 +16,9 @@ La matrice B a pour dimension (N,P) : N étant le nombre de lignes et P étant l
 La matrice C a pour dimension (M,P) : M étant le nombre de lignes et P étant le nombre de colonnes
 */
 public class MatrixProduct_Sequentiel {
-    private static final int M=32;
-    private static final int N=32;
-    private static final int P=16;
+    public static final int M=32;
+    public static final int N=32;
+    public static final int P=16;
 //    private static final int M=32;
 //    private static final int N=32;
 //    private static final int P=16;
