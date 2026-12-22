@@ -31,7 +31,7 @@ print(f"\nAmdahl : s_2 = {s2:.4f}, s_4 = {s4:.4f}, s = {s:.4f}")
 if s > 0:
     print(f"Accélération maximale théorique (1 / s) : {1 / s:.2f}")
 
-# Tracé de la courbe (style sobre noir et blanc, 300 DPI)
+# Tracé de la courbe
 plt.rcParams["font.family"] = "serif"
 plt.figure(figsize=(7.2, 4.2), dpi=300)
 
