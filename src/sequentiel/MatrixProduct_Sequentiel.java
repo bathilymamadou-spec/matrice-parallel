@@ -16,9 +16,9 @@ La matrice B a pour dimension (N,P) : N étant le nombre de lignes et P étant l
 La matrice C a pour dimension (M,P) : M étant le nombre de lignes et P étant le nombre de colonnes
 */
 public class MatrixProduct_Sequentiel {
-    private static final int M=2048;
-    private static final int N=2048;
-    private static final int P=1024;
+    private static final int M=32;
+    private static final int N=32;
+    private static final int P=16;
 //    private static final int M=32;
 //    private static final int N=32;
 //    private static final int P=16;
@@ -59,14 +59,12 @@ public class MatrixProduct_Sequentiel {
     
     //Procedure pour afficher le resultat du produit de matrice C=A*B
     public void print(){
-        for (int i=0;i<M;i++)    
-        {            
+        for (int i=0;i<M;i++){            
             for(int j=0;j<P;j++){
                 System.out.print(C[i][j]+" ");
             }
             System.out.println();        
-        }      
-                
+        }                   
     }
     
     public static void main(String args[]){
@@ -75,10 +73,12 @@ public class MatrixProduct_Sequentiel {
         double [][] C= new double[M][P];
         MatrixProduct_Sequentiel matrixProduct= new MatrixProduct_Sequentiel(A,B,C);
         matrixProduct.initialize();
+        long debut = System.nanoTime();
         matrixProduct.multiplierMatrice();
+        long fin = System.nanoTime();
+        double time = (fin - debut) / 1_000_000_000.0;
+        System.out.printf(java.util.Locale.US,"Temps sequentiel  : %.3fs", time);
         ///matrixProduct.print();
                 
-    }
-    
-    
+    }    
 }
