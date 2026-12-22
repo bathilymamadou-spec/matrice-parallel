@@ -1,0 +1,20 @@
+{
+  "machine": {
+    "processeur": "",
+    "coeurs_physiques": null,
+    "coeurs_logiques": null,
+    "frequence": "",
+    "ram": ""
+  },
+  "temps_sequentiel_s": null,
+  "temps_paralleles_s": {
+    "2": null,
+    "4": null,
+    "6": null,
+    "8": null,
+    "10": null,
+    "12": null,
+    "20": null,
+    "30": null
+  }
+}

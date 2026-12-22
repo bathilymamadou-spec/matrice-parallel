@@ -1,0 +1,20 @@
+# Java / NetBeans
+build/
+dist/
+*.class
+nbproject/private/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# LibreOffice / Word temporaires
+.~lock.*
+~$*.docx
+*.tmp
+
+# Système
+.DS_Store
+Thumbs.db
