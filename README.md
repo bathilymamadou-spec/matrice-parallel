@@ -25,18 +25,3 @@ matrice-parallel/
     ├── mesures.json                        # Relevés matériels et temps mesurés (à remplir)
     └── generer_courbe.py                   # Vérification des accélérations, loi d'Amdahl et courbe 300 DPI
 ```
-
-## Utilisation du script de courbe
-
-1. Renseigner les caractéristiques de la machine et les temps mesurés dans `scripts/mesures.json`.
-2. Exécuter :
-
-```bash
-python3 scripts/generer_courbe.py
-```
-
-Le script affiche le tableau des accélérations arrondies à un chiffre après la virgule, estime la fraction séquentielle `s` de la loi d'Amdahl sur `p = 2` et `p = 4`, et génère `scripts/courbe_acceleration.png` (300 DPI, style noir et blanc) prête à insérer dans le rapport Word.
-
-## Note sur le livrable
-
-L'archive `.zip` remise à l'enseignant ne contient que le projet NetBeans Java exploitable (sans les dossiers `scripts/` et `rapport/`).
