@@ -6,6 +6,7 @@
 package parallel;
 
 import java.util.Scanner;
+import sequentiel.MatrixProduct_Sequentiel;
 
 /**
  *
@@ -124,6 +125,22 @@ public class MatrixProduct_Parallel {
         double time = (fin - debut) / 1_000_000_000.0;
         System.out.printf(java.util.Locale.US,"Temps parallele (s) : %.3fs avec %d threads%n", time, nbrThreads);
         ///matrixProduct.print();
+
+        // Verification de la coherence sequentielle (question d), uniquement
+        // si le programme est lance avec l'argument "verifier".
+        // Elle est volontairement hors du timer : les runs de mesure de
+        // temps (question e) restent inchanges, et la verification se lance
+        // une seule fois. A et B sont deja initialisees, C sequentielle est
+        // initialisee a 0 par Java. Les dimensions M, N, P doivent etre
+        // identiques dans les deux classes.
+        if (args.length > 0 && args[0].equalsIgnoreCase("verifier")) {
+            System.out.println("Verification de la coherence sequentielle...");
+            double[][] cSequentiel = new double[M][P];
+            MatrixProduct_Sequentiel sequentiel =
+                    new MatrixProduct_Sequentiel(A, B, cSequentiel);
+            sequentiel.multiplierMatrice();
+            VerificationResultats.comparerMatrices(cSequentiel, C);
+        }
                 
     }    
 }
