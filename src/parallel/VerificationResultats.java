@@ -1,10 +1,21 @@
 package parallel;
 
+import java.util.Scanner;
+import sequentiel.MatrixProduct_Sequentiel;
+
 /**
  * Verification de la coherence sequentielle (question d du projet).
  *
  * Compare la matrice C obtenue par le programme sequentiel a celle
  * obtenue par le programme parallele, element par element.
+ *
+ * Programme separe des programmes sequentiel et parallele : il lance
+ * les deux multiplications sur les memes matrices A et B, puis compare
+ * les deux matrices C obtenues. Lancement :
+ *   java parallel.VerificationResultats [nombre de threads]
+ * Sans argument, le nombre de threads est demande au clavier.
+ * Avec l'argument "test", seul le comparateur est teste sur de
+ * petites matrices.
  *
  * Les deux matrices doivent avoir exactement les memes dimensions.
  * La comparaison se fait avec une tolerance EPSILON : les calculs en
@@ -80,10 +91,62 @@ public class VerificationResultats {
     }
 
     /**
+     * Programme de verification, separe des programmes de mesure :
+     * lance la multiplication parallele puis la multiplication
+     * sequentielle sur les memes matrices A et B, et compare les
+     * deux matrices C.
+     */
+    public static void main(String[] args) throws InterruptedException {
+        if (args.length > 0 && args[0].equalsIgnoreCase("test")) {
+            testComparateur();
+            return;
+        }
+
+        int nbrThreads;
+        if (args.length > 0) {
+            nbrThreads = Integer.parseInt(args[0]);
+        } else {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Entrez le nombre de threads : ");
+            nbrThreads = sc.nextInt();
+            sc.close();
+        }
+
+        // Les dimensions doivent etre identiques dans les deux programmes.
+        if (MatrixProduct_Parallel.M != MatrixProduct_Sequentiel.M
+                || MatrixProduct_Parallel.N != MatrixProduct_Sequentiel.N
+                || MatrixProduct_Parallel.P != MatrixProduct_Sequentiel.P) {
+            System.out.println("ERREUR : dimensions differentes entre les programmes "
+                    + "sequentiel et parallele, verification impossible.");
+            return;
+        }
+        int m = MatrixProduct_Parallel.M;
+        int n = MatrixProduct_Parallel.N;
+        int p = MatrixProduct_Parallel.P;
+
+        double[][] a = new double[m][n];
+        double[][] b = new double[n][p];
+        double[][] cParallele = new double[m][p];
+        double[][] cSequentiel = new double[m][p];
+
+        MatrixProduct_Parallel parallele = new MatrixProduct_Parallel(a, b, cParallele);
+        parallele.initialize();
+        System.out.println("Multiplication parallele avec " + nbrThreads + " threads...");
+        parallele.multiplierMatrice(nbrThreads);
+
+        // A et B sont deja initialisees, cSequentiel est initialisee a 0 par Java.
+        MatrixProduct_Sequentiel sequentiel = new MatrixProduct_Sequentiel(a, b, cSequentiel);
+        System.out.println("Multiplication sequentielle...");
+        sequentiel.multiplierMatrice();
+
+        comparerMatrices(cSequentiel, cParallele);
+    }
+
+    /**
      * Petit test autonome avec de petites matrices, pour valider le
      * comparateur avant de l'utiliser sur les grandes tailles.
      */
-    public static void main(String[] args) {
+    private static void testComparateur() {
         double[][] cSeq = {
             {3.0, 3.0, 3.0},
             {3.0, 3.0, 3.0}
