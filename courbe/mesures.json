@@ -24,7 +24,7 @@
     "coeurs_physiques": 4,
     "coeurs_logiques": 8,
     "p_cores": null,
-    "frequence": "",
+    "frequence": "2,4 GHz",
     "ram": "8 Go",
     "temps_sequentiel_s": 117.0,
     "temps_paralleles_s": {

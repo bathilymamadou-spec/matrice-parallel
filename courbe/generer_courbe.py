@@ -35,7 +35,8 @@ def tracer_machine(cfg):
     if s > 0:
         x_amdahl = [2 + i * 0.25 for i in range(113)]
         y_amdahl = [1 / (s + (1 - s) / x) for x in x_amdahl]
-        plt.plot(x_amdahl, y_amdahl, "--", color="#555555", linewidth=1.3, label=f"Loi d'Amdahl (s = {s:.3f})")
+        s_fr = f"{s:.3f}".replace(".", ",")
+        plt.plot(x_amdahl, y_amdahl, "--", color="#555555", linewidth=1.3, label=f"Loi d'Amdahl (s = {s_fr})")
 
     if cfg.get("p_cores"):
         plt.axvline(cfg["p_cores"], color="#666666", linestyle="--", linewidth=0.9, label=f"P-cores ({cfg['p_cores']})")
