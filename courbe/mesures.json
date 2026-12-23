@@ -1,20 +1,42 @@
 {
-  "machine": {
-    "processeur": "",
-    "coeurs_physiques": null,
-    "coeurs_logiques": null,
-    "frequence": "",
-    "ram": ""
+  "machine_principale": {
+    "nom": "Intel Core i7-1360P",
+    "coeurs_physiques": 12,
+    "coeurs_logiques": 16,
+    "p_cores": 4,
+    "frequence": "2,2 GHz",
+    "ram": "16 Go",
+    "temps_sequentiel_s": 271.3,
+    "temps_paralleles_s": {
+      "2": 101.2,
+      "4": 51.3,
+      "6": 45.5,
+      "8": 41.6,
+      "10": 36.6,
+      "12": 36.6,
+      "20": 35.8,
+      "30": 35.8
+    },
+    "fichier_sortie": "courbe_i7_1360p.png"
   },
-  "temps_sequentiel_s": null,
-  "temps_paralleles_s": {
-    "2": null,
-    "4": null,
-    "6": null,
-    "8": null,
-    "10": null,
-    "12": null,
-    "20": null,
-    "30": null
+  "machine_complementaire": {
+    "nom": "AMD Ryzen 3 7320U",
+    "coeurs_physiques": 4,
+    "coeurs_logiques": 8,
+    "p_cores": null,
+    "frequence": "",
+    "ram": "8 Go",
+    "temps_sequentiel_s": 117.0,
+    "temps_paralleles_s": {
+      "2": 64.9,
+      "4": 33.1,
+      "6": 33.0,
+      "8": 31.3,
+      "10": 32.8,
+      "12": 31.3,
+      "20": 31.3,
+      "30": 30.8
+    },
+    "fichier_sortie": "courbe_ryzen_7320u.png"
   }
 }
